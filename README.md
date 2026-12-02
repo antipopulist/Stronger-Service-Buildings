@@ -4,14 +4,14 @@
 
 A BepInEx 5 mod for **Against the Storm** that expands service-building bonuses. Built against game version **1.11.5R**.
 
-All listed service-building passive effects require full staffing. Existing bonuses are retained except for Bath House's Good Health and Regular Baths, which are replaced. New bonuses apply once per building type: normal and upgraded (Holy/Hallowed) copies share the same bonus.
+All listed service-building passive effects require full staffing. Existing bonuses are retained, including Bath House's Good Health. Only Bath House's Regular Baths (slower leaving) is replaced. New bonuses apply once per building type: normal and upgraded (Holy/Hallowed) copies share the same bonus.
 
 ## Bonuses
 
 | Building | New effect | Bonus |
 | --- | --- | --- |
 | Academy | Lessons of the Wilds | +3 percentage points of global double-production chance per completed dangerous glade event and +5 per forbidden event, retroactively. Glade events are worked 40% faster. |
-| Bath House | Restorative Waters | +75% time between breaks and double Resolve from fulfilled clothing needs. Replaces the original production-speed and slower-leaving effects. |
+| Bath House | Restorative Waters | +75% time between breaks and double Resolve from fulfilled clothing needs. Keeps Good Health; replaces Regular Baths (slower leaving). |
 | Clan Hall | — | Existing bonuses retained; no new bonus. |
 | Feast Hall | Bountiful Tables | +50% complex food yield. Villagers with 2 / 3+ complex food needs fulfilled receive +50% / +100% time between breaks and +3 / +6 Resolve. |
 | Forum | Stoke the Flame | +100% Woodcutter's Camp yield and +50% fuel production. |

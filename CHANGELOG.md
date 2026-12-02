@@ -3,7 +3,7 @@
 ## 1.0.0 — Initial preview
 
 - Added service-building bonuses with shared normal/Hallowed activation.
-- Required full staffing for service passives and retained original bonuses except Bath House's two replaced effects.
+- Required full staffing for service passives and retained original bonuses, including Bath House's Good Health; only Regular Baths is replaced.
 - Added retroactive Academy and Monastery calculations.
 - Added thematic effect names, positive green effect frames and concise tooltips.
 - Added an F9 status panel.

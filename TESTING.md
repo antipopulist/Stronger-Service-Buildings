@@ -9,7 +9,7 @@ Use a disposable settlement/profile. These are pending manual checks, not claims
 - [ ] Holy Market shares the Market bonus; Holy Guild House and Holy Temple retain their original bonuses.
 - [ ] Academy counts existing dangerous/forbidden completed events separately; caches and other nonmatching events do not count.
 - [ ] Academy speeds up glade-event work and adds the expected crit chance.
-- [ ] Bath House removes its original production-speed/slower-leaving effects, including in an existing save.
+- [ ] Bath House and its Hallowed version retain Good Health at full staffing and remove only Regular Baths (slower leaving), including in an existing save. Verify Good Health returns when loading a save made with the earlier preview.
 - [ ] Clothing Resolve and time between breaks change as expected.
 - [ ] Feast Hall and Tea Doctor correctly handle 0, 1, 2, 3 and 4 fulfilled food needs and losing a fulfilled need.
 - [ ] Forum improves wood and rolled tree byproducts, as well as fuel recipes and mined coal.

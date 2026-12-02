@@ -54,7 +54,7 @@ namespace Reman.ServiceOverhaul
             switch (kind)
             {
                 case "Academy": return "+3% global double-production chance per completed dangerous glade event; +5% per forbidden event (retroactive). Glade events are worked 40% faster.";
-                case "Bath House": return "+75% time between breaks. Double Resolve from fulfilled clothing needs. Replaces Good Health and Regular Baths.";
+                case "Bath House": return "+75% time between breaks. Double Resolve from fulfilled clothing needs. Replaces Regular Baths.";
                 case "Feast Hall": return "+50% yield to complex food recipes. Villagers with 2 / 3+ complex food needs fulfilled get +50% / +100% time between breaks and +3 / +6 Resolve.";
                 case "Forum": return "+100% yield from Woodcutter's Camps. +50% yield to fuel production.";
                 case "Market": return "+100% yield from fertile-soil buildings, including farms, Greenhouses and Clay Pits.";

@@ -111,7 +111,7 @@ namespace Reman.ServiceOverhaul
                 var effects = original.Select(e => new InstitutionEffectModel { effect = e.effect, minWorkers = model.WorkplacesCount }).ToList();
                 if (kind == "Bath House")
                 {
-                    foreach (var old in effects.Where(e => e.Name == "Institution Slower Leaving" || e.Name == "Institution Global Production Rate").ToArray())
+                    foreach (var old in effects.Where(e => e.Name == "Institution Slower Leaving").ToArray())
                     { removedBathEffects[old.Name] = old.effect; effects.Remove(old); }
                 }
                 if (Rules.Description(kind) != null)
