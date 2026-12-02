@@ -22,3 +22,5 @@ Use a disposable settlement/profile. These are pending manual checks, not claims
 Record game version, DLC, other mods, building staffing and before/after values with each result. Test with only this mod and BepInEx when isolating conflicts.
 
 For an API-enabled test profile, the developer console's `debug.construction true` command makes construction free and instant. `building.unlock "Academy"` unlocks a named building in the current settlement. Use the exact model names (`Holy Market`, etc.) for upgraded copies. `debug.construction false` turns free construction off. Avoid the broad `debug` command, which changes meta progression as well.
+
+- [ ] Hover new normal/Hallowed service effects: Monastery shows earned Resolve and remainder toward 20 cysts; Academy shows retroactive crit and event counts; Feast Hall/Tea Doctor show separate 2-food and 3+-food counts. Reopen after progress changes and verify updates. Previews show expected gains even when inactive; menus without a loaded settlement omit counters.

@@ -10,3 +10,5 @@
 - Corrected case-sensitive complex-food identification and added safe startup validation.
 
 - Selected distinct existing game icons for each new service effect: exploration, washing, food, fire, harvesting, purification, caravans and tea.
+
+- Added native tooltip footers for Monastery cyst progress, Academy event totals, and Feast Hall/Tea Doctor qualifying villagers.

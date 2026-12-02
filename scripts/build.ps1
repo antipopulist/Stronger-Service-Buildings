@@ -23,6 +23,8 @@ if ($Package) {
     Copy-Item -LiteralPath (Join-Path $repoRoot 'src\ServiceOverhaul\bin\Release\net472\Reman.ServiceOverhaul.dll') -Destination $pluginDir -Force
     Copy-Item -LiteralPath (Join-Path $repoRoot 'README.md'), (Join-Path $repoRoot 'CHANGELOG.md'), (Join-Path $repoRoot 'TESTING.md') -Destination $stage -Force
     Copy-Item -LiteralPath (Join-Path $repoRoot 'icon.png') -Destination $stage -Force
+    Copy-Item -LiteralPath (Join-Path $repoRoot 'manifest.json') -Destination $stage -Force
+    Copy-Item -LiteralPath (Join-Path $repoRoot 'THUNDERSTORE_README.md') -Destination (Join-Path $stage 'README.md') -Force
     $zip = Join-Path $repoRoot 'dist\StrongerServiceBuildings-1.0.0.zip'
     Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -Force
     Write-Output "Release package: $zip"

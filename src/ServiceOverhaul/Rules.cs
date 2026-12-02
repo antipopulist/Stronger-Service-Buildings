@@ -34,6 +34,11 @@ namespace Reman.ServiceOverhaul
                 default: return null;
             }
         }
+        internal static string MonasteryProgress(int cysts)
+        {
+            cysts = System.Math.Max(0, cysts);
+            return $"Expected gain: +{MonasteryResolve(cysts)} Global Resolve. Progress: {cysts % 20}/20 cysts toward the next +1.";
+        }
         internal static string EffectName(string kind)
         {
             switch (kind)

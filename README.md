@@ -4,7 +4,7 @@
 
 A BepInEx 5 mod for **Against the Storm** that expands service-building bonuses. Built against game version **1.11.5R**.
 
-All listed service-building passive effects require full staffing. Existing bonuses are retained, including Bath House's Good Health. Only Bath House's Regular Baths (slower leaving) is replaced. New bonuses apply once per building type: normal and upgraded (Holy/Hallowed) copies share the same bonus.
+All listed service-building passive effects require full staffing. Existing bonuses are retained, including Bath House's Good Health. Only Bath House's Regular Baths (slower leaving) is replaced. New bonuses apply once per building type.
 
 ## Bonuses
 
@@ -22,7 +22,7 @@ All listed service-building passive effects require full staffing. Existing bonu
 | Tea Doctor | Nourishing Remedies | Villagers with 2 / 3+ complex food needs fulfilled gain +15 / +30 percentage points of double-production chance. |
 | Temple | — | Existing bonuses retained; no new bonus. |
 
-The game version used for development contains Holy Market, Holy Guild House and Holy Temple. Their existing upgraded effects are retained.
+
 
 ### Calculation details
 

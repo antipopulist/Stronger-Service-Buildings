@@ -152,11 +152,33 @@ namespace Reman.ServiceOverhaul
             Configured = true;
         }
         private static string IdFor(string kind) => Plugin.Id + ".display." + kind.Replace(" ", "");
-        internal static int FoodCount(Villager v) => v?.state?.needsfulfilled == null ? 0 : v.state.needsfulfilled.Count(FoodNeeds.Contains);
-        internal static float AcademyBonus()
+        internal static string TooltipProgress(string kind)
         {
-            if (!Active("Academy")) return 0;
-            int dangerous = 0, forbidden = 0;
+            if (!Ready || !Configured) return null;
+            if (kind == "Monastery")
+                return Rules.MonasteryProgress(Game.StateService.Stats.cystsBurned);
+            if (kind == "Academy")
+            {
+                CountCompletedEvents(out var dangerous, out var forbidden);
+                return $"Expected gain: +{3 * dangerous + 5 * forbidden}% global double-production chance. Completed events: {dangerous} dangerous, {forbidden} forbidden.";
+            }
+            if (kind == "Feast Hall" || kind == "Tea Doctor")
+            {
+                int two = 0, three = 0;
+                foreach (var race in Game.VillagersService.Races.Values)
+                    foreach (var villager in race)
+                    {
+                        int tier = Rules.FoodTier(FoodCount(villager));
+                        if (tier == 1) two++;
+                        else if (tier == 2) three++;
+                    }
+                return $"Qualifying villagers: {two} with 2 complex foods; {three} with 3+.";
+            }
+            return null;
+        }
+        private static void CountCompletedEvents(out int dangerous, out int forbidden)
+        {
+            dangerous = 0; forbidden = 0;
             foreach (var record in Game.StateService.Stats.relicsResolved)
             {
                 if (!record.isGladeEvent) continue;
@@ -164,6 +186,12 @@ namespace Reman.ServiceOverhaul
                 if (model.dangerLevel == DangerLevel.Dangerous) dangerous++;
                 else if (model.dangerLevel == DangerLevel.Forbidden) forbidden++;
             }
+        }
+        internal static int FoodCount(Villager v) => v?.state?.needsfulfilled == null ? 0 : v.state.needsfulfilled.Count(FoodNeeds.Contains);
+        internal static float AcademyBonus()
+        {
+            if (!Active("Academy")) return 0;
+            CountCompletedEvents(out var dangerous, out var forbidden);
             return Rules.AcademyCrit(dangerous, forbidden);
         }
         internal static int MonasteryBonus() => Active("Monastery") ? Rules.MonasteryResolve(Game.StateService.Stats.cystsBurned) : 0;
@@ -259,6 +287,16 @@ namespace Reman.ServiceOverhaul
     {
         private static bool Prefix(EffectModel __instance, ref string __result)
         { if (!Runtime.Markers.TryGetValue(__instance, out var kind)) return true; __result = Rules.EffectName(kind); return false; }
+    }
+    [HarmonyPatch(typeof(CompositeEffectModel), nameof(CompositeEffectModel.GetTooltipFootnote))]
+    internal static class TooltipProgressPatch
+    {
+        private static bool Prefix(CompositeEffectModel __instance, ref string __result)
+        {
+            if (!Runtime.Markers.TryGetValue(__instance, out var kind)) return true;
+            __result = Runtime.TooltipProgress(kind);
+            return false;
+        }
     }
     [HarmonyPatch(typeof(EffectModel), "get_Description")]
     internal static class DescriptionPatch
