@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+dist/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+*.dll
+*.pdb
+*.zip
+Build.local.props
+.env
+.env.*
