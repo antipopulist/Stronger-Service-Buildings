@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Added concise tooltip footers showing Monastery gain and cyst progress, Academy gain and event counts, and Feast Hall/Tea Doctor villager counts.
+- Shortened the package description.
+
 ## 1.0.0 — Initial preview
 
 - Added service-building bonuses with shared normal/Hallowed activation.
@@ -11,4 +16,4 @@
 
 - Selected distinct existing game icons for each new service effect: exploration, washing, food, fire, harvesting, purification, caravans and tea.
 
-- Added native tooltip footers for Monastery cyst progress, Academy event totals, and Feast Hall/Tea Doctor qualifying villagers.
+

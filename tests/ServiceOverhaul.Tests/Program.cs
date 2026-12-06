@@ -50,5 +50,5 @@ Equal(1, activeKinds.Count, "normal and Hallowed duplicates share one bonus");
 foreach (var kind in new[] { "Clan Hall", "Guild House", "Temple" })
     Equal<string>(null, Rules.Description(kind), "no additional bonus for " + kind);
 foreach (var sample in new[] { (0, 0, 0), (19, 0, 19), (20, 1, 0), (47, 2, 7) })
-    Equal($"Expected gain: +{sample.Item2} Global Resolve. Progress: {sample.Item3}/20 cysts toward the next +1.", Rules.MonasteryProgress(sample.Item1), "tooltip progress at " + sample.Item1);
+    Equal($"Expected gain: +{sample.Item2}. Progress: {sample.Item3}/20.", Rules.MonasteryProgress(sample.Item1), "tooltip progress at " + sample.Item1);
 Console.WriteLine($"PASS: {checks} acceptance checks.");

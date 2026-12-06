@@ -18,7 +18,7 @@ using UnityEngine.InputSystem;
 
 namespace Reman.ServiceOverhaul
 {
-    [BepInPlugin(Id, "Stronger Service Buildings", "1.0.0")]
+    [BepInPlugin(Id, "Stronger Service Buildings", "1.0.1")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Id = "reman.serviceoverhaul";
@@ -29,7 +29,7 @@ namespace Reman.ServiceOverhaul
         {
             Log = Logger;
             new Harmony(Id).PatchAll(typeof(Plugin).Assembly);
-            Logger.LogInfo("Stronger Service Buildings 1.0.0 loaded. F9 shows staffing and bonus status.");
+            Logger.LogInfo("Stronger Service Buildings 1.0.1 loaded. F9 shows staffing and bonus status.");
         }
         private void Update()
         {
@@ -160,7 +160,7 @@ namespace Reman.ServiceOverhaul
             if (kind == "Academy")
             {
                 CountCompletedEvents(out var dangerous, out var forbidden);
-                return $"Expected gain: +{3 * dangerous + 5 * forbidden}% global double-production chance. Completed events: {dangerous} dangerous, {forbidden} forbidden.";
+                return $"Expected gain: +{3 * dangerous + 5 * forbidden}%. Events: {dangerous}/{forbidden}.";
             }
             if (kind == "Feast Hall" || kind == "Tea Doctor")
             {
@@ -172,7 +172,7 @@ namespace Reman.ServiceOverhaul
                         if (tier == 1) two++;
                         else if (tier == 2) three++;
                     }
-                return $"Qualifying villagers: {two} with 2 complex foods; {three} with 3+.";
+                return $"Villagers (2 / 3+ foods): {two} / {three}.";
             }
             return null;
         }

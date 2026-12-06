@@ -4,7 +4,7 @@
     <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
     <LangVersion>latest</LangVersion>
     <AssemblyName>Reman.ServiceOverhaul</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <GamePath Condition="'$(GamePath)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Against the Storm</GamePath>
     <BepInExPath Condition="'$(BepInExPath)' == ''">$(GamePath)\BepInEx</BepInExPath>
     <ManagedPath>$(GamePath)\Against the Storm_Data\Managed</ManagedPath>

@@ -37,7 +37,7 @@ namespace Reman.ServiceOverhaul
         internal static string MonasteryProgress(int cysts)
         {
             cysts = System.Math.Max(0, cysts);
-            return $"Expected gain: +{MonasteryResolve(cysts)} Global Resolve. Progress: {cysts % 20}/20 cysts toward the next +1.";
+            return $"Expected gain: +{MonasteryResolve(cysts)}. Progress: {cysts % 20}/20.";
         }
         internal static string EffectName(string kind)
         {
